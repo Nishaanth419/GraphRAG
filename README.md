@@ -104,6 +104,97 @@ from a plan into a completed action. An LLM can only summarize what it is given.
 - `graphrag_demo/llm.py` Groq extraction, summaries, scoring, answers. `build_index.py` runs extraction.
 - `graphrag_demo/compare.py` the scoreboard. `ask.py` one-off questions. `make_report.py` builds `report.html`.
 - `summaries_cache.json`, `scores_cache.json` cached LLM calls, so reruns are free.
+- `report.html` the scoreboard, per-graph tabs and the hop-by-hop trace. `docs/architecture.html` the architecture diagram.
+  `docs/neo4j-explained.html` what is stored in Neo4j (indexes, vectors, facts) and how each query uses it.
+
+## Mock interview questions
+
+Answers are drawn from this project's own code and numbers. Where a number is quoted it is from the six-question
+comparison on the LLM-extracted graph, so say "on my small test set" when you use it.
+
+### Concepts
+**1. What is RAG, and where does it break?**
+RAG embeds or indexes document chunks, retrieves the ones most similar to the question, and gives them to an LLM.
+It breaks when the answer needs facts from several documents that don't resemble the question. Here the deep-chain
+question ("Corvus Cloud goes down: whose managers are affected?") shares almost no words with the org-chart documents it needs.
+
+**2. What is GraphRAG, and how does it differ?**
+At index time an LLM extracts entities and relationships into a graph, the graph is clustered into communities, and each
+community is summarized. At query time it either walks the graph from the entities in the question (local search) or ranks
+community summaries (global search). RAG retrieves text that looks like the question; GraphRAG follows connections.
+
+**3. When would you pick plain RAG instead?**
+For simple lookups ("what does document X say about Y"), when indexing cost matters, or when the corpus changes often.
+In this project simple lookups tied, and RAG had better precision (38% vs 28% on average). GraphRAG buys recall and pays in noise and index cost.
+
+**4. What is local search and what is global search?**
+Local: link entities mentioned in the question, then expand k hops and collect the facts and their source documents. Good for
+"who is affected by X". Global: rank community summaries against the question and use the best ones. Good for themes like "biggest vendor risks".
+
+### Embeddings and vector indexes
+**5. What is an embedding?**
+A vector (here 384 numbers, from all-MiniLM-L6-v2) produced by a model so that similar meaning gives nearby vectors.
+Similarity is measured with cosine. The vectors are normalized, so cosine equals the dot product.
+
+**6. What is a vector index, and how is it different from the embeddings?**
+The embeddings are the data. The index is a search structure over them that finds the nearest vectors without comparing
+against all of them. Neo4j uses HNSW, a layered graph of neighbour links. In this database: 16 links per vector,
+`ef_construction` 100, cosine, 384 dimensions, quantization on.
+
+**7. Why is vector search approximate, and what did you do about it?**
+HNSW hops greedily towards the query and can miss the true nearest neighbour; quantization adds more approximation.
+Here, asking for the top 1 community once returned the wrong one. The fix was to fetch 10 candidates and re-rank them (`OVERFETCH = 10`).
+
+**8. Where do vectors get used in GraphRAG? Is it a vector database?**
+Vectors are supporting, not the main method: they link question phrases to entities, rank community summaries, and
+help find duplicate entities. The retrieval itself follows graph edges. That is why a graph database with vector indexes
+fits better than a vector-only store.
+
+**9. Why did you convert Neo4j's score?**
+Neo4j returns `(1 + cosine) / 2`. The 0.75 threshold is on cosine, so the code converts back with `2 * score - 1`.
+
+**10. Why does exact-name entity matching fail, and what fixed it?**
+"The payments group" never matches the node "Payments team" as a string, so exact matching scored 0% on that question.
+Embedding each 1-4 word span of the question and taking the nearest entity at cosine 0.75 or above scored 100%.
+It still misses "the purchase service" (meaning Checkout).
+
+### Graph and Neo4j
+**11. How is the data modelled in Neo4j?**
+`(:Entity {name, embedding})-[:REL {rel, doc}]->(:Entity)` and `(:Entity)-[:IN_COMMUNITY]->(:Community {id, summary, embedding})`.
+`doc` on each edge is what lets retrieval return source documents. A uniqueness constraint on `Entity.name` also creates a range index.
+
+**12. How does local search run in Cypher?**
+Seed entities come from the vector index, then `MATCH p = (s)-[:REL*0..k]-(n:Entity)` gives each reachable entity and its distance,
+and a second query returns the edges among them. The hop count is a manual setting (3 for the manager question, 5 for the deep chain).
+
+**13. Why does Louvain run in Python and not in Neo4j?**
+Running it in the database needs the Graph Data Science plugin, which is not installed here. networkx computes the communities
+and the result is stored. Moving it into Neo4j is on the next-steps list.
+
+### Extraction and evaluation
+**14. What was the hardest part?**
+Extraction quality, more than any retrieval setting. The first prompt produced "Checkout" and "Checkout service" as separate nodes
+and "nightly" and "slow" as entities, which gave 0% on two questions. A merge step helped but dropped a needed fact. A stricter prompt
+did what the merge step was trying to do. A tense rule fixed "will migrate" being stored as `migrates`, which made summaries wrong.
+
+**15. How did you evaluate, and what are the weaknesses?**
+Document-level recall and precision against hand-defined gold documents on 6 questions over 14 documents. Weaknesses to state plainly:
+the questions were written by the corpus author, the 0.75 threshold and the prompt were tuned while looking at them,
+recall is on documents not on answer correctness, and the merge step is corpus-specific.
+
+**16. LLM summaries and LLM scoring did not improve recall. Why keep them?**
+They changed nothing measurable on this set. The scorer is still the safer design: it rated the right community 8-9 out of 10 and
+the rest 0, while embeddings won by a margin of about 0.1, and by 0.01 on an earlier graph where they picked the wrong community.
+
+### Design follow-ups
+**17. How would you scale this to 100,000 documents?**
+Parallelize and batch extraction (it is sequential here because each call is given the entities found so far), run entity resolution
+with embedding similarity or an LLM merge pass instead of string rules, run Louvain or Leiden inside the database, and let an LLM
+choose the hop count instead of a manual knob.
+
+**18. How would you improve the evaluation?**
+A different corpus with questions written by someone else, a held-out set for the threshold and prompt, and an answer-level metric
+(is the final answer correct) next to document recall. Then compare against Microsoft's `graphrag` package on the same documents.
 
 ## Limitations
 - **Small and self-made.** Six questions on 14 documents, all written by the same person who wrote the corpus.

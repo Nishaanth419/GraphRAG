@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "GraphRAG vs RAG: Index and Query Pipeline",
+    "output": "docs/architecture.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Nishaanth419/GraphRAG.git",
+      "provider": "github",
+      "revision": "ab2131f0082976eb9463e221749fad7c766afbcc"
+    }
+  },
+  "components": [
+    { "id": "corpus", "type": "database", "label": "Corpus", "sublabel": "14 Helio Labs docs", "pos": [40, 40], "size": [140, 60],
+      "sources": [{ "path": "graphrag_demo/common.py", "line": 6, "end_line": 13 }] },
+    { "id": "extractor", "type": "backend", "label": "Extractor", "sublabel": "build_index.py", "pos": [250, 40], "size": [140, 60], "tag": "known-entity reuse",
+      "sources": [{ "path": "graphrag_demo/build_index.py", "line": 10, "end_line": 28 }, { "path": "graphrag_demo/llm.py", "line": 46, "end_line": 50 }] },
+    { "id": "resolver", "type": "backend", "label": "Resolver", "sublabel": "merge + cleanup", "pos": [460, 40], "size": [140, 60],
+      "sources": [{ "path": "graphrag_demo/resolve.py", "line": 16, "end_line": 48 }] },
+    { "id": "graph", "type": "database", "label": "Graph", "sublabel": "networkx in memory", "pos": [670, 40], "size": [140, 60],
+      "sources": [{ "path": "graphrag_demo/graph.py", "line": 23, "end_line": 37 }] },
+    { "id": "communities", "type": "backend", "label": "Communities", "sublabel": "Louvain + summaries", "pos": [880, 40], "size": [140, 60],
+      "sources": [{ "path": "graphrag_demo/graph.py", "line": 38, "end_line": 50 }] },
+
+    { "id": "rag", "type": "backend", "label": "RAG baseline", "sublabel": "TF-IDF or dense", "pos": [40, 190], "size": [140, 60],
+      "sources": [{ "path": "graphrag_demo/rag.py", "line": 12, "end_line": 34 }] },
+    { "id": "groq", "type": "external", "label": "Groq LLM", "sublabel": "gpt-oss-120b", "pos": [250, 190], "size": [140, 60],
+      "sources": [{ "path": "graphrag_demo/llm.py", "line": 5, "end_line": 22 }] },
+    { "id": "embedder", "type": "backend", "label": "Embedder", "sublabel": "MiniLM, 384 dims", "pos": [460, 190], "size": [140, 60],
+      "sources": [{ "path": "graphrag_demo/embed.py", "line": 9, "end_line": 14 }] },
+    { "id": "neo4j", "type": "database", "label": "Neo4j", "sublabel": "graph + vector indexes", "pos": [670, 190], "size": [140, 60], "tag": "optional",
+      "sources": [{ "path": "graphrag_demo/neo4j_store.py", "line": 61, "end_line": 86 }] },
+
+    { "id": "driver", "type": "frontend", "label": "Question driver", "sublabel": "ask.py / compare.py", "pos": [40, 340], "size": [140, 60],
+      "sources": [{ "path": "graphrag_demo/ask.py", "line": 11, "end_line": 44 }, { "path": "graphrag_demo/compare.py", "line": 33, "end_line": 40 }] },
+    { "id": "local", "type": "backend", "label": "Local search", "sublabel": "link entities + k hops", "pos": [670, 340], "size": [140, 60],
+      "sources": [{ "path": "graphrag_demo/graph.py", "line": 51, "end_line": 91 }, { "path": "graphrag_demo/neo4j_store.py", "line": 93, "end_line": 123 }] },
+    { "id": "global", "type": "backend", "label": "Global search", "sublabel": "rank summaries", "pos": [880, 340], "size": [140, 60],
+      "sources": [{ "path": "graphrag_demo/graph.py", "line": 92, "end_line": 106 }, { "path": "graphrag_demo/neo4j_store.py", "line": 129, "end_line": 150 }] },
+
+    { "id": "scoreboard", "type": "backend", "label": "Scoreboard", "sublabel": "recall / precision", "pos": [40, 490], "size": [140, 60],
+      "sources": [{ "path": "graphrag_demo/compare.py", "line": 28, "end_line": 89 }] },
+    { "id": "report", "type": "frontend", "label": "report.html", "sublabel": "tabs + graph trace", "pos": [250, 490], "size": [140, 60],
+      "sources": [{ "path": "graphrag_demo/make_report.py", "line": 75, "end_line": 130 }] }
+  ],
+  "connections": [
+    { "id": "c-docs", "from": "corpus", "to": "extractor", "label": "docs", "variant": "emphasis" },
+    { "id": "c-triples", "from": "extractor", "to": "resolver", "label": "triples", "variant": "emphasis" },
+    { "id": "c-clean", "from": "resolver", "to": "graph", "label": "triples", "variant": "emphasis" },
+    { "id": "c-louvain", "from": "graph", "to": "communities", "label": "Louvain", "variant": "emphasis" },
+    { "id": "c-prompt", "from": "extractor", "to": "groq", "label": "prompt" },
+    { "id": "c-chunks", "from": "corpus", "to": "rag", "label": "index docs" },
+    { "id": "c-vectors", "from": "embedder", "to": "neo4j", "label": "vectors" },
+    { "id": "c-load", "from": "graph", "to": "neo4j", "label": "load", "variant": "dashed" },
+    { "id": "c-store", "from": "communities", "to": "neo4j", "label": "summaries", "variant": "dashed" },
+    { "id": "c-q-rag", "from": "driver", "to": "rag", "label": "question" },
+    { "id": "c-q-local", "from": "driver", "to": "local", "label": "question" },
+    { "id": "c-q-global", "from": "driver", "to": "global", "label": "question", "fromSide": "bottom", "toSide": "bottom", "via": [[110, 450], [950, 450]] },
+    { "id": "c-cypher", "from": "local", "to": "neo4j", "label": "Cypher", "variant": "dashed" },
+    { "id": "c-ann", "from": "global", "to": "neo4j", "label": "ANN rank", "variant": "dashed" },
+    { "id": "c-score", "from": "driver", "to": "scoreboard", "label": "scores", "variant": "emphasis" },
+    { "id": "c-html", "from": "scoreboard", "to": "report", "label": "HTML" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Index time", "items": ["Groq extracts triples per doc, with entities seen so far passed in", "Louvain clusters the graph; Groq summarizes each community"] },
+    { "dot": "emerald", "title": "Query time", "items": ["RAG ranks whole documents by similarity", "Local: entity linking (exact or cosine 0.75), then k-hop walk", "Global: rank community summaries by LLM score, embeddings or TF-IDF"] },
+    { "dot": "rose", "title": "Reading this", "items": ["Dashed = Neo4j path, optional", "Embedder also serves in-memory dense RAG and entity linking", "Answer generation in llm.py is omitted"] }
+  ]
+}

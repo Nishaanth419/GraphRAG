@@ -3,3 +3,4 @@ __pycache__/
 neo4j.env
 *.pyc
 .DS_Store
+.archify/

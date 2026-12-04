@@ -1,0 +1,625 @@
+{
+ "indexes": [
+  {
+   "name": "community_embedding",
+   "type": "VECTOR",
+   "entityType": "NODE",
+   "labelsOrTypes": [
+    "Community"
+   ],
+   "properties": [
+    "embedding"
+   ],
+   "state": "ONLINE",
+   "populationPercent": 100.0,
+   "options": {
+    "indexConfig": {
+     "vector.dimensions": 384,
+     "vector.hnsw.m": 16,
+     "vector.quantization.enabled": true,
+     "vector.similarity_function": "COSINE",
+     "vector.hnsw.ef_construction": 100
+    },
+    "indexProvider": "vector-2.0"
+   }
+  },
+  {
+   "name": "entity_embedding",
+   "type": "VECTOR",
+   "entityType": "NODE",
+   "labelsOrTypes": [
+    "Entity"
+   ],
+   "properties": [
+    "embedding"
+   ],
+   "state": "ONLINE",
+   "populationPercent": 100.0,
+   "options": {
+    "indexConfig": {
+     "vector.dimensions": 384,
+     "vector.hnsw.m": 16,
+     "vector.quantization.enabled": true,
+     "vector.similarity_function": "COSINE",
+     "vector.hnsw.ef_construction": 100
+    },
+    "indexProvider": "vector-2.0"
+   }
+  },
+  {
+   "name": "entity_name",
+   "type": "RANGE",
+   "entityType": "NODE",
+   "labelsOrTypes": [
+    "Entity"
+   ],
+   "properties": [
+    "name"
+   ],
+   "state": "ONLINE",
+   "populationPercent": 100.0,
+   "options": {
+    "indexConfig": {},
+    "indexProvider": "range-1.0"
+   }
+  },
+  {
+   "name": "index_343aff4e",
+   "type": "LOOKUP",
+   "entityType": "NODE",
+   "labelsOrTypes": null,
+   "properties": null,
+   "state": "ONLINE",
+   "populationPercent": 100.0,
+   "options": {
+    "indexConfig": {},
+    "indexProvider": "token-lookup-1.0"
+   }
+  },
+  {
+   "name": "index_f7700477",
+   "type": "LOOKUP",
+   "entityType": "RELATIONSHIP",
+   "labelsOrTypes": null,
+   "properties": null,
+   "state": "ONLINE",
+   "populationPercent": 100.0,
+   "options": {
+    "indexConfig": {},
+    "indexProvider": "token-lookup-1.0"
+   }
+  }
+ ],
+ "constraints": [
+  {
+   "name": "entity_name",
+   "type": "UNIQUENESS",
+   "labelsOrTypes": [
+    "Entity"
+   ],
+   "properties": [
+    "name"
+   ]
+  }
+ ],
+ "counts": [
+  {
+   "l": [
+    "Community"
+   ],
+   "c": 5
+  },
+  {
+   "l": [
+    "Entity"
+   ],
+   "c": 21
+  }
+ ],
+ "rels": [
+  {
+   "t": "REL",
+   "c": 34
+  },
+  {
+   "t": "IN_COMMUNITY",
+   "c": 21
+  }
+ ],
+ "entities": [
+  {
+   "name": "Anika Rao",
+   "comm": 0,
+   "dims": 384,
+   "head": [
+    -0.09987636655569077,
+    -0.031736984848976135,
+    -0.07895535975694656,
+    0.0650954321026802
+   ]
+  },
+  {
+   "name": "Marcus Webb",
+   "comm": 0,
+   "dims": 384,
+   "head": [
+    -0.0516708604991436,
+    0.010871291160583496,
+    -0.022026782855391502,
+    -0.04104325547814369
+   ]
+  },
+  {
+   "name": "Payments team",
+   "comm": 0,
+   "dims": 384,
+   "head": [
+    -0.05679250881075859,
+    0.023941868916153908,
+    -0.0482577309012413,
+    -0.015541516244411469
+   ]
+  },
+  {
+   "name": "Priya Nair",
+   "comm": 0,
+   "dims": 384,
+   "head": [
+    -0.022885935381054878,
+    -0.022642383351922035,
+    -0.04320699721574783,
+    -0.016182569786906242
+   ]
+  },
+  {
+   "name": "April",
+   "comm": 1,
+   "dims": 384,
+   "head": [
+    -0.0734582394361496,
+    0.08050474524497986,
+    0.04511333629488945,
+    0.0335971973836422
+   ]
+  },
+  {
+   "name": "IndexStore",
+   "comm": 1,
+   "dims": 384,
+   "head": [
+    -0.0049798619002103806,
+    0.016188178211450577,
+    -0.02552570216357708,
+    0.07630961388349533
+   ]
+  },
+  {
+   "name": "Mobile App",
+   "comm": 1,
+   "dims": 384,
+   "head": [
+    -0.09777301549911499,
+    0.03756265714764595,
+    -0.005780880339443684,
+    -0.05604615435004234
+   ]
+  },
+  {
+   "name": "Search",
+   "comm": 1,
+   "dims": 384,
+   "head": [
+    -0.032229937613010406,
+    0.010101559571921825,
+    -0.05709405615925789,
+    0.03021400421857834
+   ]
+  },
+  {
+   "name": "Billing Reports",
+   "comm": 2,
+   "dims": 384,
+   "head": [
+    -0.03613343462347984,
+    0.05439531058073044,
+    -0.08143982291221619,
+    0.015179654583334923
+   ]
+  },
+  {
+   "name": "Dana Kim",
+   "comm": 2,
+   "dims": 384,
+   "head": [
+    -0.06086191534996033,
+    0.03402956947684288,
+    -0.04286931827664375,
+    0.07599464803934097
+   ]
+  },
+  {
+   "name": "Discovery team",
+   "comm": 2,
+   "dims": 384,
+   "head": [
+    -0.09090805053710938,
+    -0.01454173307865858,
+    -0.01185277383774519,
+    0.021678606048226357
+   ]
+  },
+  {
+   "name": "Finance Systems team",
+   "comm": 2,
+   "dims": 384,
+   "head": [
+    -0.021007342264056206,
+    -0.0049117994494736195,
+    -0.11950217187404633,
+    0.03953148052096367
+   ]
+  },
+  {
+   "name": "Leo Park",
+   "comm": 2,
+   "dims": 384,
+   "head": [
+    0.0006510472157970071,
+    0.049517057836055756,
+    0.02461027354001999,
+    0.013083390891551971
+   ]
+  },
+  {
+   "name": "Tomas Ortiz",
+   "comm": 2,
+   "dims": 384,
+   "head": [
+    -0.10343122482299805,
+    0.09851693361997604,
+    -0.10010133683681488,
+    0.06541774421930313
+   ]
+  },
+  {
+   "name": "Checkout",
+   "comm": 3,
+   "dims": 384,
+   "head": [
+    0.01366156991571188,
+    0.0394856333732605,
+    -0.026634974405169487,
+    0.027553141117095947
+   ]
+  },
+  {
+   "name": "Corvus Cloud",
+   "comm": 3,
+   "dims": 384,
+   "head": [
+    -0.018601078540086746,
+    0.031380366533994675,
+    0.03768762946128845,
+    -0.06832689791917801
+   ]
+  },
+  {
+   "name": "LedgerDB",
+   "comm": 3,
+   "dims": 384,
+   "head": [
+    -0.03590887412428856,
+    -0.014426713809370995,
+    -0.0723697617650032,
+    -0.04179200902581215
+   ]
+  },
+  {
+   "name": "March 3",
+   "comm": 3,
+   "dims": 384,
+   "head": [
+    -0.024073254317045212,
+    0.017302224412560463,
+    -0.031545575708150864,
+    -0.03041745349764824
+   ]
+  },
+  {
+   "name": "Stratus Hosting",
+   "comm": 3,
+   "dims": 384,
+   "head": [
+    -0.005232009571045637,
+    0.04569322615861893,
+    -0.06863650679588318,
+    0.026501595973968506
+   ]
+  },
+  {
+   "name": "Procurement",
+   "comm": 4,
+   "dims": 384,
+   "head": [
+    -0.10063619911670685,
+    0.06317106634378433,
+    -0.04351717233657837,
+    -0.07119549810886383
+   ]
+  },
+  {
+   "name": "Sam Ibarra",
+   "comm": 4,
+   "dims": 384,
+   "head": [
+    -0.13532806932926178,
+    0.009695601649582386,
+    -0.11353953182697296,
+    0.034171540290117264
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "Priya Nair",
+   "rel": "plans to migrate",
+   "o": "LedgerDB",
+   "doc": "d10_postmortem"
+  },
+  {
+   "s": "Priya Nair",
+   "rel": "reports to",
+   "o": "Marcus Webb",
+   "doc": "d05_org_engineering"
+  },
+  {
+   "s": "Priya Nair",
+   "rel": "leads",
+   "o": "Payments team",
+   "doc": "d01_payments_team"
+  },
+  {
+   "s": "Payments team",
+   "rel": "owns",
+   "o": "Checkout",
+   "doc": "d01_payments_team"
+  },
+  {
+   "s": "Checkout",
+   "rel": "stores in",
+   "o": "LedgerDB",
+   "doc": "d02_checkout_architecture"
+  },
+  {
+   "s": "Checkout",
+   "rel": "depends on",
+   "o": "LedgerDB",
+   "doc": "d02_checkout_architecture"
+  },
+  {
+   "s": "LedgerDB",
+   "rel": "runs on",
+   "o": "Corvus Cloud",
+   "doc": "d03_ledgerdb_hosting"
+  },
+  {
+   "s": "LedgerDB",
+   "rel": "planned to move to",
+   "o": "Stratus Hosting",
+   "doc": "d10_postmortem"
+  },
+  {
+   "s": "Corvus Cloud",
+   "rel": "had outage affecting",
+   "o": "Checkout",
+   "doc": "d10_postmortem"
+  },
+  {
+   "s": "Corvus Cloud",
+   "rel": "is vendor risk for",
+   "o": "LedgerDB",
+   "doc": "d11_vendor_risk"
+  },
+  {
+   "s": "Corvus Cloud",
+   "rel": "is single point of failure for",
+   "o": "LedgerDB",
+   "doc": "d11_vendor_risk"
+  },
+  {
+   "s": "Corvus Cloud",
+   "rel": "had outage on",
+   "o": "March 3",
+   "doc": "d04_corvus_outage"
+  },
+  {
+   "s": "Corvus Cloud",
+   "rel": "is single point of failure for",
+   "o": "IndexStore",
+   "doc": "d11_vendor_risk"
+  },
+  {
+   "s": "Corvus Cloud",
+   "rel": "is vendor risk for",
+   "o": "IndexStore",
+   "doc": "d11_vendor_risk"
+  },
+  {
+   "s": "March 3",
+   "rel": "incident involved",
+   "o": "Checkout",
+   "doc": "d10_postmortem"
+  },
+  {
+   "s": "March 3",
+   "rel": "incident involved",
+   "o": "Corvus Cloud",
+   "doc": "d10_postmortem"
+  },
+  {
+   "s": "Anika Rao",
+   "rel": "reports to",
+   "o": "Marcus Webb",
+   "doc": "d05_org_engineering"
+  },
+  {
+   "s": "Search",
+   "rel": "reads from",
+   "o": "IndexStore",
+   "doc": "d06_search_service"
+  },
+  {
+   "s": "Search",
+   "rel": "owned by",
+   "o": "Discovery team",
+   "doc": "d06_search_service"
+  },
+  {
+   "s": "Discovery team",
+   "rel": "led by",
+   "o": "Tomas Ortiz",
+   "doc": "d06_search_service"
+  },
+  {
+   "s": "Tomas Ortiz",
+   "rel": "reports to",
+   "o": "Dana Kim",
+   "doc": "d08_org_product"
+  },
+  {
+   "s": "IndexStore",
+   "rel": "hosted on",
+   "o": "Corvus Cloud",
+   "doc": "d06_search_service"
+  },
+  {
+   "s": "Mobile App",
+   "rel": "shipped in",
+   "o": "April",
+   "doc": "d14_mobile_release"
+  },
+  {
+   "s": "Mobile App",
+   "rel": "depends on",
+   "o": "Search",
+   "doc": "d07_mobile_app"
+  },
+  {
+   "s": "Mobile App",
+   "rel": "redesigned",
+   "o": "Checkout",
+   "doc": "d14_mobile_release"
+  },
+  {
+   "s": "Mobile App",
+   "rel": "depends on",
+   "o": "Checkout",
+   "doc": "d07_mobile_app"
+  },
+  {
+   "s": "Mobile App",
+   "rel": "owned by",
+   "o": "Anika Rao",
+   "doc": "d07_mobile_app"
+  },
+  {
+   "s": "Leo Park",
+   "rel": "reports to",
+   "o": "Dana Kim",
+   "doc": "d08_org_product"
+  },
+  {
+   "s": "Billing Reports",
+   "rel": "reads from",
+   "o": "LedgerDB",
+   "doc": "d09_billing_reports"
+  },
+  {
+   "s": "Billing Reports",
+   "rel": "owned by",
+   "o": "Finance Systems team",
+   "doc": "d09_billing_reports"
+  },
+  {
+   "s": "Finance Systems team",
+   "rel": "led by",
+   "o": "Leo Park",
+   "doc": "d09_billing_reports"
+  },
+  {
+   "s": "Stratus Hosting",
+   "rel": "evaluated as alternative to",
+   "o": "Corvus Cloud",
+   "doc": "d11_vendor_risk"
+  },
+  {
+   "s": "Sam Ibarra",
+   "rel": "negotiated",
+   "o": "Corvus Cloud",
+   "doc": "d12_procurement"
+  },
+  {
+   "s": "Sam Ibarra",
+   "rel": "belongs to",
+   "o": "Procurement",
+   "doc": "d12_procurement"
+  }
+ ],
+ "comms": [
+  {
+   "id": 0,
+   "summary": "Entities: Anika Rao, Marcus Webb, Payments team, Priya Nair. Facts: Priya Nair leads Payments team; Priya Nair reports to Marcus Webb; Anika Rao reports to Marcus Webb.",
+   "dims": 384,
+   "head": [
+    -0.05776923522353172,
+    -0.026775816455483437,
+    -0.07188598066568375,
+    -0.027656443417072296
+   ]
+  },
+  {
+   "id": 1,
+   "summary": "Entities: April, IndexStore, Mobile App, Search. Facts: Search reads from IndexStore; Mobile App depends on Search; Mobile App shipped in April.",
+   "dims": 384,
+   "head": [
+    0.002765812911093235,
+    0.027008790522813797,
+    0.04791736230254173,
+    0.01672375574707985
+   ]
+  },
+  {
+   "id": 2,
+   "summary": "Entities: Billing Reports, Dana Kim, Discovery team, Finance Systems team, Leo Park, Tomas Ortiz. Facts: Discovery team led by Tomas Ortiz; Tomas Ortiz reports to Dana Kim; Leo Park reports to Dana Kim; Billing Reports owned by Finance Systems team; Finance Systems team led by Leo Park.",
+   "dims": 384,
+   "head": [
+    -0.05651511251926422,
+    0.04450777918100357,
+    -0.05280221253633499,
+    0.021976448595523834
+   ]
+  },
+  {
+   "id": 3,
+   "summary": "Entities: Checkout, Corvus Cloud, LedgerDB, March 3, Stratus Hosting. Facts: Checkout stores in LedgerDB; Checkout depends on LedgerDB; LedgerDB runs on Corvus Cloud; LedgerDB planned to move to Stratus Hosting; Corvus Cloud had outage on March 3; Corvus Cloud had outage affecting Checkout; Corvus Cloud is vendor risk for LedgerDB; Corvus Cloud is single point of failure for LedgerDB; March 3 incident involved Corvus Cloud; March 3 incident involved Checkout; Stratus Hosting evaluated as alternative to Corvus Cloud.",
+   "dims": 384,
+   "head": [
+    0.04992935433983803,
+    0.005234948825091124,
+    -0.01375590730458498,
+    -0.05643528699874878
+   ]
+  },
+  {
+   "id": 4,
+   "summary": "Entities: Procurement, Sam Ibarra. Facts: Sam Ibarra belongs to Procurement.",
+   "dims": 384,
+   "head": [
+    -0.08950198441743851,
+    0.020902445539832115,
+    -0.08241568505764008,
+    -0.007854292169213295
+   ]
+  }
+ ]
+}
